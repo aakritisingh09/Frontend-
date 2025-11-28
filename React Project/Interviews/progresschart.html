@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Professional Dashboard</title>
+
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Fonts + Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+
+    
+
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <style>
+        /* ===================== GLOBAL ===================== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            background: #111;
+            color: #fff;
+            overflow-x: hidden;
+        }
+
+        /* ===================== SIDEBAR ===================== */
+        .sidebar {
+            width: 70px;
+            position: fixed;
+            top: 0;
+            left: 0;
+            height: 100%;
+            background: #111;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding-top: 20px;
+            z-index: 1000;
+            border-right: 2px solid #222;
+            /* optional for visibility */
+        }
+
+        .sidebar a {
+            width: 50px;
+            height: 50px;
+            margin: 15px 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: #fff;
+            font-size: 20px;
+            border-radius: 12px;
+            transition: 0.3s;
+        }
+
+        .sidebar a:hover {
+            background: #222;
+            color: #ffeb3b;
+            transform: scale(1.1);
+        }
+
+        .sidebar a.active {
+            background: #222;
+            color: #ffeb3b;
+        }
+
+        /* Go Back Button */
+        .go-back {
+            width: 50px;
+            height: 50px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: #fff;
+            font-size: 20px;
+            border-radius: 12px;
+            cursor: pointer;
+            margin-bottom: 15px;
+            transition: 0.3s;
+            border: none;
+            background: none;
+        }
+
+        .go-back:hover {
+            background: #222;
+            color: #ffeb3b;
+            transform: scale(1.1);
+        }
+
+        /* ===================== MAIN CONTENT ===================== */
+        .main {
+            margin-left: 70px;
+            width: calc(100% - 70px);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+            padding: 20px 0;
+        }
+
+        .logo {
+            position: absolute;
+            top: 20px;       /* distance from top */
+            left: 30px;      /* distance from left (sidebar width + padding) */
+            font-size: 26px;
+            font-weight: 700;
+            color: #fff;
+            z-index: 1000;
+        }
+        
+        /* ===================== HERO CARD ===================== */
+        .hero-card {
+            width: 90%;
+            max-width: 1200px;
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(20px);
+            border-radius: 20px;
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            padding: 40px;
+            box-shadow: 0 15px 50px rgba(0, 0, 0, 0.5);
+            flex-wrap: wrap;
+            gap: 40px;
+        }
+
+        /* ===================== PIE CHART ===================== */
+        .chart-wrapper {
+            width: 45%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+        }
+
+        .chart-wrapper canvas {
+            width: 300px !important;
+            height: 300px !important;
+        }
+
+        /* ===================== STATS ===================== */
+        .stats-wrapper {
+            width: 45%;
+            display: flex;
+            flex-direction: column;
+            gap: 25px;
+        }
+
+        .stat-card {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 16px;
+            padding: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            transition: 0.3s;
+            cursor: pointer;
+        }
+
+        .stat-card:hover {
+            background: rgba(255, 235, 59, 0.1);
+            transform: translateY(-5px);
+        }
+
+        .stat-card h3 {
+            font-size: 16px;
+            font-weight: 500;
+            margin-bottom: 10px;
+            color: #ffeb3b;
+        }
+
+        .stat-card p {
+            font-size: 24px;
+            font-weight: 600;
+            color: #fff;
+        }
+
+        /* ===================== PROGRESS BARS ===================== */
+        .progress-bar {
+            background: #222;
+            border-radius: 12px;
+            overflow: hidden;
+            height: 22px;
+            margin-bottom: 8px;
+        }
+
+        .progress-bar div {
+            height: 100%;
+            text-align: right;
+            padding-right: 10px;
+            line-height: 22px;
+            color: #fff;
+            font-weight: 600;
+            transition: width 1s;
+            border-radius: 12px;
+        }
+
+        /* ===================== RESPONSIVE ===================== */
+        @media(max-width:1000px) {
+            .hero-card {
+                flex-direction: column;
+                height: auto;
+                padding: 30px;
+                gap: 30px;
+            }
+
+            .chart-wrapper,
+            .stats-wrapper {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Sidebar -->
+    <div class="sidebar">
+        
+        <button class="go-back" title="Go Back"><i class="fa-solid fa-arrow-left"></i></button>
+    </div>
+
+    <!-- Main Content -->
+    <div class="main">
+        <div class="logo">PrepGenius</div>
+        <div class="hero-card">
+
+            <!-- Pie Chart -->
+            <div class="chart-wrapper">
+                <h3>Project Completion</h3>
+                <canvas id="pieChart"></canvas>
+            </div>
+
+            <!-- Stats and Progress -->
+            <div class="stats-wrapper">
+                <div class="stat-card">
+                    <h3>Active Users</h3>
+                    <p>3,245</p>
+                </div>
+                <div class="stat-card">
+                    <h3>Revenue</h3>
+                    <p>$42,300</p>
+                </div>
+                <div class="stat-card">
+                    <h3>Task Progress</h3>
+                    <div class="progress-bar">
+                        <div style="width:80%; background:#ffeb3b;">HTML 80%</div>
+                    </div>
+                    <div class="progress-bar">
+                        <div style="width:65%; background:#729aac;">CSS 65%</div>
+                    </div>
+                    <div class="progress-bar">
+                        <div style="width:90%; background:#f1c40f;">JS 90%</div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+<script>
+        // Pie Chart
+        const ctx = document.getElementById('pieChart').getContext('2d');
+        new Chart(ctx, {
+            type: 'doughnut',
+            data: {
+                labels: ['Completed', 'Pending'],
+                datasets: [{
+                    data: [75, 25],
+                    backgroundColor: ['#ffeb3b', '#222'],
+                    borderColor: ['#fff', '#fff'],
+                    borderWidth: 2
+                }]
+            },
+            options: {
+                cutout: '70%',
+                responsive: true,
+                plugins: {
+                    legend: { position: 'bottom', labels: { color: '#fff', font: { size: 14 } } },
+                    tooltip: { backgroundColor: '#000', titleColor: '#ffeb3b', bodyColor: '#fff' }
+                }
+            }
+        });
+
+        // Go Back Button
+        document.querySelector('.go-back').addEventListener('click', () => {
+            window.location.href = 'Home.html'; // Make sure this file exists
+        });
+
+            document.addEventListener('DOMContentLoaded', () => {
+                // Sidebar Go Back button
+                const sidebarGoBack = document.querySelector('.sidebar .go-back');
+                if (sidebarGoBack) {
+                    sidebarGoBack.addEventListener('click', () => {
+                        window.location.href = '../Home.html'; // one folder up
+                    });
+                }
+
+                // Top Go Back button
+                const topGoBack = document.querySelector('.go-back-btn');
+                if (topGoBack) {
+                    topGoBack.addEventListener('click', () => {
+                        window.location.href = '../Home.html'; // one folder up
+                    });
+                }
+            });
+            
+    </script>
+
+</body>
+
+</html>

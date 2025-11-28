@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Past Interviews</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            background: #111;
+            color: #fff;
+            overflow-x: hidden;
+        }
+
+        /* ================= SIDEBAR ================= */
+        .sidebar {
+            width: 70px;
+            position: fixed;
+            top: 0;
+            left: 0;
+            height: 100%;
+            background: #729aac;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding-top: 20px;
+        }
+
+        .sidebar .logo {
+            font-size: 26px;
+            font-weight: 700;
+            color: #fff;
+        }
+        .sidebar a,
+        .go-back {
+            width: 50px;
+            height: 50px;
+            margin: 15px 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: #fff;
+            font-size: 20px;
+            border-radius: 12px;
+            transition: 0.3s;
+            cursor: pointer;
+        }
+
+        .sidebar a:hover,
+        .go-back:hover {
+            background: #222;
+            color: #729aac;
+            transform: scale(1.1);
+        }
+
+        .sidebar a.active {
+            background: #222;
+            color: #729aac;
+        }
+
+        /* ================= MAIN ================= */
+        .main {
+            margin-left: 70px;
+            width: calc(100% - 70px);
+            min-height: 100vh;
+            padding: 20px 40px;
+        }
+
+        /* Topbar */
+        .topbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+        }
+
+        .topbar h1 {
+            font-size: 24px;
+            color: #f7f7f5;
+        }
+
+        .topbar .search-box input {
+            background: #222;
+            border: 1px solid #333;
+            border-radius: 6px;
+            padding: 8px 12px;
+            color: #fff;
+            width: 250px;
+        }
+
+        .search-btn {
+            padding: 6px 12px;
+            border-radius: 6px;
+            background-color: #729aac;
+            color: #000;
+            transition: 0.3s;
+        }
+
+        .search-btn:hover {
+            background-color: hsl(202, 22%, 45%);
+        }
+
+        /* Table */
+        .interview-table {
+            width: 100%;
+            border-collapse: collapse;
+            background: #1a0a2f;
+            border-radius: 12px;
+            overflow: hidden;
+        }
+
+        .interview-table th,
+        .interview-table td {
+            padding: 12px 15px;
+            text-align: left;
+        }
+
+        .interview-table th {
+            background: #000;
+            color: #ffeb3b;
+        }
+
+        .interview-table tr:nth-child(even) {
+            background: #222;
+        }
+
+        .interview-table tr:hover {
+            background: #a9cef1;
+            color: #000;
+        }
+
+        /* Go Back Button */
+        .go-back-btn {
+            background: none;
+            border: none;
+            color: #f8f8f5;
+            font-size: 16px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            margin-bottom: 15px;
+            transition: 0.3s;
+        }
+
+        .go-back-btn:hover {
+            transform: translateX(-5px);
+        }
+
+        @media(max-width:768px) {
+
+            .interview-table th,
+            .interview-table td {
+                font-size: 14px;
+            }
+
+            .topbar h1 {
+                font-size: 20px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Sidebar -->
+    <div class="sidebar">
+        <div class="logo">PrepGenius</div>
+        <div class="go-back" title="Go Back"><i class="fas fa-arrow-left"></i></div>
+
+    </div>
+
+    <!-- Main Content -->
+    <div class="main">
+        <!-- Topbar -->
+        <div class="topbar">
+            <h1><i class="fas fa-folder-open"></i> Past Interviews</h1>
+            <div class="search-box">
+                <input type="text" placeholder="Search...">
+                <button class="search-btn"><i class="fas fa-search"></i></button>
+            </div>
+        </div>
+
+
+        <!-- Interview Table -->
+        <table class="interview-table">
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Candidate</th>
+                    <th>Date</th>
+                    <th>Position</th>
+                    <th>Status</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>INT001</td>
+                    <td>John Doe</td>
+                    <td>2025-11-28</td>
+                    <td>Frontend Developer</td>
+                    <td>Completed</td>
+                    <td><button>View</button></td>
+                </tr>
+                <tr>
+                    <td>#INT002</td>
+                    <td>Jane Smith</td>
+                    <td>2025-11-25</td>
+                    <td>Backend Developer</td>
+                    <td>Completed</td>
+                    <td><button>View</button></td>
+                </tr>
+                <tr>
+                    <td>#INT003</td>
+                    <td>Mark Johnson</td>
+                    <td>2025-11-20</td>
+                    <td>Fullstack Developer</td>
+                    <td>Completed</td>
+                    <td><button>View</button></td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // Sidebar Go Back button
+            const sidebarGoBack = document.querySelector('.sidebar .go-back');
+            if (sidebarGoBack) {
+                sidebarGoBack.addEventListener('click', () => {
+                    window.location.href = '../Home.html'; // one folder up
+                });
+            }
+
+            // Top Go Back button
+            const topGoBack = document.querySelector('.go-back-btn');
+            if (topGoBack) {
+                topGoBack.addEventListener('click', () => {
+                    window.location.href = '../Home.html'; // one folder up
+                });
+            }
+        });
+    </script>
+        
+
+</body>
+
+</html>

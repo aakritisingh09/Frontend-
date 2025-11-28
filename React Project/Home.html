@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PrepGenius Interview</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+   
+</head>
+
+<body>
+
+    <!-- ----------------- NAVBAR ----------------- -->
+    <header class="navbar">
+        <div class="logo">PrepGenius Interview</div>
+
+        <ul class="nav-links">
+            <li><a href="dash.html">Dashboard <i class="fas fa-tachometer-alt"></i></a></li>
+
+            <li class="dropdown">
+                <a href="#">Interviews <i class="fas fa-caret-down"></i></a>
+                <ul class="dropdown-menu">
+                    <a href="Interviews/startinterview.html"><li><button><i class="fas fa-play-circle"></i> Start New Interview</button></li></a>
+                    <a href="Interviews/resumeinterview.html"><li><button><i class="fas fa-history"></i> Resume Last Interview</button></li></a>
+                    <a href="Interviews/pastinterviews.html"><li><button><i class="fas fa-folder-open"></i> Past Interviews</button></li></a>
+                    <a href="Interviews/recommendation.html"><li><button><i class="fas fa-lightbulb"></i> Recommended Questions</button></li></a>
+                </ul>
+            </li>
+
+            <li class="dropdown">
+                <a href="#">AI Coach <i class="fas fa-caret-down"></i></a>
+                <ul class="dropdown-menu">
+                    <li><button><i class="fas fa-comment-dots"></i> Recent Feedback</button></li>
+                    <li><button><i class="fas fa-chart-line"></i> Suggested Improvements</button></li>
+                    <li><button><i class="fas fa-robot"></i> AI Tips & Tricks</button></li>
+                </ul>
+            </li>
+
+            <li class="dropdown">
+                <a href="#">Insights <i class="fas fa-caret-down"></i></a>
+                <ul class="dropdown-menu">
+                    <a href="progresschart.html"><li><button><i class="fas fa-chart-pie"></i> Progress Charts</button></li></a>
+                    <li><button><i class="fas fa-star"></i> Streaks & Badges</button></li>
+                    <li><button><i class="fas fa-history"></i> Score History</button></li>
+                </ul>
+            </li>
+
+            <li class="dropdown">
+                <a href="#">Templates <i class="fas fa-caret-down"></i></a>
+                <ul class="dropdown-menu">
+                    <li><button><i class="fas fa-file-alt"></i> Question Banks</button></li>
+                    <li><button><i class="fas fa-file-signature"></i> Interview Scripts</button></li>
+                    <li><button><i class="fas fa-pencil-alt"></i> Custom Templates</button></li>
+                </ul>
+            </li>
+
+            <li class="search-container">
+                <input type="text" class="nav-search" placeholder="Search...">
+                <button class="search-btn"><i class="fas fa-search"></i></button>
+            </li>
+        </ul>
+
+        <div class="navbar-right">
+            <a href="#" class="cta-btn">Upgrade</a>
+
+            <!-- Login dropdown -->
+            <div class="login-dropdown login "  id="loginBtn">
+                <i class="fas fa-user"></i> Login
+                <div class="dropdown-menu">
+                    <button class="openSignInBtn">Sign In</button>
+                    <button class="openSignUpBtn">Sign Up</button>
+                </div>
+            </div>
+
+            <!-- Profile dropdown -->
+            <div class="login-dropdown profile ">
+                <a href="#"><i class="fas fa-user-circle"></i> Profile</a>
+                <div class="dropdown-menu">
+                    <button><i class="fas fa-cog"></i> Settings</button>
+                    <button><i class="fas fa-credit-card"></i> Billing</button>
+                    <button><i class="fas fa-sign-out-alt"></i> Logout</button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- ----------------- HERO ----------------- -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1>Ace Your Interviews with AI</h1>
+            <p>PrepGenius uses AI to help you practice, get feedback, and track your progress for interviews.</p>
+            <button class="primary-btn" id="openSignUpHero">Get Started</button>
+        </div>
+    </section>
+    <!-- REGISTRATION FORM -->
+    <section class="form-section">
+        <div class="form-box">
+            <h2>Register for Mock Interview</h2>
+            <form id="registrationForm">
+                <div class="name-group">
+                    <div class="form-group">
+                        <input type="text" id="formFirstName" name="firstName" required placeholder=" ">
+                        <label for="formFirstName">First Name</label>
+                    </div>
+                    <div class="form-group">
+                        <input type="text" id="formLastName" name="lastName" required placeholder=" ">
+                        <label for="formLastName">Last Name</label>
+                    </div>
+                </div>
+    
+                <div class="form-group">
+                    <input type="email" id="formEmail" name="email" required placeholder=" ">
+                    <label for="formEmail">Email Address</label>
+                </div>
+    
+                <div class="form-group">
+                    <input type="password" id="formPassword" name="password" required placeholder=" ">
+                    <label for="formPassword">Password</label>
+                </div>
+    
+                <div class="form-group">
+                    <select id="role" name="role" required>
+                        <option value="" disabled selected hidden>Select Your Role</option>
+                        <option value="developer">Developer</option>
+                        <option value="designer">Designer</option>
+                        <option value="manager">Manager</option>
+                    </select>
+                </div>
+    
+                <button type="submit" class="btn">Register</button>
+            </form>
+        </div>
+    </section>
+
+
+
+    
+    <div class="auth-wrapper" id="authModal">
+        <div class="auth-card">
+            <!-- Close button -->
+            <button class="modal-close" id="modalClose">&times;</button>
+
+            <!-- Tabs -->
+            <div class="auth-tabs">
+                <button class="tab-btn active" data-tab="signin">Sign In</button>
+                <button class="tab-btn" data-tab="signup">Sign Up</button>
+            </div>
+    
+            <!-- Logo -->
+            <div class="auth-logo">
+                <img src="https://cdn.pixabay.com/photo/2024/03/15/19/51/ai-generated-8635685_960_720.png" alt="Logo">
+            </div>
+    
+            <!-- Social login -->
+            <div class="social-login">
+                <a href="https://accounts.google.com/signin" target="_blank" class="btn-google">
+                    <i class="fab fa-google"></i> Google
+                </a>
+                <a href="https://github.com/login" target="_blank" class="btn-github">
+                    <i class="fab fa-github"></i> GitHub
+                </a>
+                <a href="https://www.linkedin.com/login" target="_blank" class="btn-linkedin">
+                    <i class="fab fa-linkedin-in"></i> LinkedIn
+                </a>
+            </div>
+            
+    
+            <!-- Forms -->
+            <form id="signin-form" class="auth-form active">
+                <div class="form-group">
+                    <input type="email" placeholder=" " required>
+                    <label>Email</label>
+                </div>
+                <div class="form-group">
+                    <input type="password" placeholder=" " required>
+                    <label>Password</label>
+                </div>
+                <button type="submit" class="btn-submit">Sign In</button>
+                <p class="auth-footer">Don't have an account? <a href="#" class="switch-tab" data-tab="signup">Sign Up</a>
+                </p>
+            </form>
+    
+            <form id="signup-form" class="auth-form">
+                <div class="form-group">
+                    <input type="text" placeholder=" " required>
+                    <label>Full Name</label>
+                </div>
+                <div class="form-group">
+                    <input type="email" placeholder=" " required>
+                    <label>Email</label>
+                </div>
+                <div class="form-group">
+                    <input type="password" placeholder=" " required>
+                    <label>Password</label>
+                </div>
+
+                <!-- toggle -->
+                <label class="switch">
+                    <input type="checkbox" id="terms" required>
+                    <span class="slider"></span>
+                    <span class="agree-text">I agree with the </span>
+                    <a href="#" class="terms-link">Terms & Conditions</a>
+                </label>
+                  
+                  
+                  
+
+                <button type="submit" class="btn-submit">Sign Up</button>
+                <p class="auth-footer">Already have an account? <a href="#" class="switch-tab" data-tab="signin">Sign In</a>
+                </p>
+            </form>
+        </div>
+    </div>
+      
+    <!-- ----------------- FEATURES ----------------- -->
+    <section class="features">
+        <h2>Features</h2>
+        <div class="feature-grid">
+            <div class="feature-card">
+                <h3>AI Interview Practice</h3>
+                <p>Practice mock interviews powered by AI feedback to improve your performance.</p>
+            </div>
+            <div class="feature-card">
+                <h3>Real-time Feedback</h3>
+                <p>Get instant insights and suggestions after each interview session.</p>
+            </div>
+            <div class="feature-card">
+                <h3>Progress Tracking</h3>
+                <p>Track your improvement and milestones over time with charts and badges.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ----------------- CTA ----------------- -->
+    <section class="cta">
+        <h2>Ready to Ace Your Interview?</h2>
+        <p>Join thousands of users who have improved their interview skills using AI-driven practice.</p>
+        <button class="secondary-btn" id="openSignUpCTA">Get Started</button>
+    </section>
+
+    <!-- ----------------- FOOTER ----------------- -->
+    <footer>
+        <p>&copy; 2025 PrepGenius. All rights reserved.</p>
+        <div class="footer-links">
+            <a href="#">About</a>
+            <a href="#">Contact</a>
+            <a href="#">Privacy</a>
+            <a href="#">Terms</a>
+        </div>
+        <div class="social-icons">
+            <a href="#"><i class="fab fa-facebook-f"></i></a>
+            <a href="#"><i class="fab fa-twitter"></i></a>
+            <a href="#"><i class="fab fa-linkedin-in"></i></a>
+            <a href="#"><i class="fab fa-instagram"></i></a>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+
+</html>

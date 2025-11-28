@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Resume Last Interview</title>
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet" />
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', sans-serif;
+        }
+
+        body {
+            background: #0f0f0f;
+            color: #fff;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            padding: 40px;
+        }
+
+        .container {
+            max-width: 720px;
+            width: 100%;
+            background: #161616;
+            border: 1px solid #222;
+            border-radius: 14px;
+            padding: 30px 40px;
+            box-shadow: 0 0 25px rgba(0, 0, 0, 0.3);
+        }
+
+        h1 {
+            font-size: 28px;
+            color: #eff0f1;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        p {
+            color: #bbb;
+            margin-bottom: 30px;
+            font-size: 16px;
+            line-height: 1.5;
+        }
+
+        .info {
+            background: #1e1e1e;
+            padding: 20px 25px;
+            border-radius: 10px;
+            margin-bottom: 25px;
+            color: #ddd;
+            font-size: 15px;
+            line-height: 1.4;
+        }
+
+        .info strong {
+            color: #a9cef1;
+        }
+
+        .btn-resume {
+            display: inline-block;
+            background: #729aac;
+            color: #000;
+            padding: 14px 28px;
+            border: none;
+            border-radius: 10px;
+            font-weight: 600;
+            font-size: 16px;
+            cursor: pointer;
+            transition: background-color 0.3s ease, transform 0.2s ease;
+            text-align: center;
+            text-decoration: none;
+            user-select: none;
+        }
+
+        .btn-resume:hover {
+            background: #cde6f1;
+            transform: translateY(-2px);
+        }
+
+        .no-interview {
+            font-size: 16px;
+            color: #888;
+            font-style: italic;
+            margin-top: 30px;
+            text-align: center;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <h1><i class="fas fa-history"></i> Resume Last Interview</h1>
+        <p>Continue your last interview session where you left off.</p>
+
+        <!-- Example last interview info -->
+        <div id="lastInterviewInfo" class="info">
+            <p><strong>Candidate:</strong> Jane Doe</p>
+            <p><strong>Interview Type:</strong> Technical Interview</p>
+            <p><strong>Position:</strong> Frontend Developer</p>
+            <p><strong>Progress:</strong> 45 minutes elapsed</p>
+        </div>
+
+        <button class="btn-resume" onclick="resumeInterview()">
+            <i class="fas fa-play"></i> Resume Interview
+        </button>
+
+        <p id="noInterviewMsg" class="no-interview" style="display:none;">
+            No interview session found to resume.
+        </p>
+    </div>
+
+    <>
+        // Simulate last interview data
+        const lastInterview = {
+            candidate: "Jane Doe",
+            type: "Technical Interview",
+            position: "Frontend Developer",
+            sessionId: "abc123"
+        };
+
+        function resumeInterview() {
+            if (lastInterview && lastInterview.sessionId) {
+                // Get current date and time
+                const now = new Date();
+                const yyyy = now.getFullYear();
+                const mm = String(now.getMonth() + 1).padStart(2, '0');
+                const dd = String(now.getDate()).padStart(2, '0');
+                const hh = String(now.getHours()).padStart(2, '0');
+                const min = String(now.getMinutes()).padStart(2, '0');
+
+                const currentDate = `${yyyy}-${mm}-${dd}`;
+                const currentTime = `${hh}:${min}`;
+
+                // Show alert (can replace with actual redirect)
+                alert(`Resuming interview for ${lastInterview.candidate}!\nDate: ${currentDate}\nTime: ${currentTime}`);
+
+                // Example: redirect to interview session page with current date/time
+                // window.location.href = `interview-session.html?id=${lastInterview.sessionId}&date=${currentDate}&time=${currentTime}`;
+            } else {
+                document.getElementById("lastInterviewInfo").style.display = "none";
+                document.getElementById("noInterviewMsg").style.display = "block";
+            }
+        }
+
+
+        
+            document.addEventListener('DOMContentLoaded', () => {
+                // Sidebar Go Back button
+                const sidebarGoBack = document.querySelector('.sidebar .go-back');
+                if (sidebarGoBack) {
+                    sidebarGoBack.addEventListener('click', () => {
+                        window.location.href = '../Home.html'; // one folder up
+                    });
+                }
+
+                // Top Go Back button
+                const topGoBack = document.querySelector('.go-back-btn');
+                if (topGoBack) {
+                    topGoBack.addEventListener('click', () => {
+                        window.location.href = '../Home.html'; // one folder up
+                    });
+                }
+            });
+        
+            
+    </script>
+</body>
+
+</html>

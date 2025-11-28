@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Recommended Questions</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            background: #fff;
+            color: #111;
+            overflow-x: hidden;
+        }
+
+        /* ================= SIDEBAR ================= */
+        .sidebar {
+            width: 70px;
+            position: fixed;
+            top: 0;
+            left: 0;
+            height: 100%;
+            background: #111;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding-top: 20px;
+        }
+
+        .sidebar a,
+        .sidebar .go-back {
+            width: 50px;
+            height: 50px;
+            margin: 15px 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: #fff;
+            font-size: 20px;
+            border-radius: 12px;
+            transition: 0.3s;
+            cursor: pointer;
+        }
+
+        .sidebar a:hover,
+        .sidebar .go-back:hover {
+            background: #222;
+            color: #ffeb3b;
+            transform: scale(1.1);
+        }
+
+        .sidebar a.active {
+            background: #222;
+            color: #ffeb3b;
+        }
+
+        /* ================= MAIN ================= */
+        .main {
+            margin-left: 70px;
+            width: calc(100% - 70px);
+            min-height: 100vh;
+            padding: 20px 40px;
+            background: #111;
+            color: #fff;
+        }
+
+        .logo {
+            position: absolute;
+            top: 20px;
+            /* distance from top */
+            left: 90px;
+            /* distance from left (sidebar width + padding) */
+            font-size: 26px;
+            font-weight: 700;
+            color: #fff;
+            z-index: 1000;
+        }
+
+        /* Topbar */
+        .topbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .topbar h1 {
+            font-size: 17px;
+            color: #ffeb3b;
+        }
+
+        .topbar .search-box input {
+            background: #222;
+            border: 1px solid #333;
+            border-radius: 6px;
+            padding: 8px 12px;
+            color: #fff;
+            width: 250px;
+        }
+
+        .search-btn {
+            padding: 6px 12px;
+            border-radius: 6px;
+            background-color: #729aac;
+            color: #111;
+            border: none;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .search-btn:hover {
+            background-color: #a9cef1;
+        }
+
+        /* Table */
+        .questions-table {
+            width: 100%;
+            border-collapse: collapse;
+            background: #222;
+            border-radius: 12px;
+            overflow: hidden;
+        }
+
+        .questions-table th,
+        .questions-table td {
+            padding: 12px 15px;
+            text-align: left;
+        }
+
+        .questions-table th {
+            background: #000;
+            color: #ffeb3b;
+        }
+
+        .questions-table tr:nth-child(even) {
+            background: #1a1a1a;
+        }
+
+        .questions-table tr:hover {
+            background: #a9cef1;
+            color: #111;
+        }
+
+        /* Go Back Button */
+        .go-back-btn {
+            background: none;
+            border: none;
+            color: #729aac;
+            ;
+            font-size: 16px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            margin-bottom: 15px;
+            transition: 0.3s;
+        }
+
+        .go-back-btn:hover {
+            transform: translateX(-5px);
+        }
+
+        @media(max-width:768px) {
+
+            .questions-table th,
+            .questions-table td {
+                font-size: 14px;
+            }
+
+            .topbar h1 {
+                font-size: 20px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Sidebar -->
+    <div class="sidebar">
+        <div class="go-back" title="Go Back"><i class="fas fa-arrow-left"></i></div>
+        <a class="active" title="Recommended Questions"><i class="fas fa-lightbulb"></i></a>
+    </div>
+
+    <!-- Main Content -->
+    <div class="main">
+        <div class="logo">PrepGenius</div>
+        <br>
+        <br>
+        <!-- Topbar -->
+        <div class="topbar">
+            <h1><i class="fas fa-lightbulb"></i> Recommended Questions</h1>
+            <div class="search-box">
+                <input type="text" placeholder="Search questions...">
+                <button class="search-btn"><i class="fas fa-search"></i></button>
+            </div>
+        </div>
+
+        <!-- Questions Table -->
+        <table class="questions-table">
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Question</th>
+                    <th>Category</th>
+                    <th>Difficulty</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                <!-- JavaScript Questions -->
+                <tr>
+                    <td>Q001</td>
+                    <td>What is closure in JavaScript?</td>
+                    <td>JavaScript</td>
+                    <td>Medium</td>
+                    <td><button>View</button></td>
+                </tr>
+                <tr>
+                    <td>Q002</td>
+                    <td>Explain the difference between var, let, and const.</td>
+                    <td>JavaScript</td>
+                    <td>Medium</td>
+                    <td><button>View</button></td>
+                </tr>
+                <tr>
+                    <td>Q003</td>
+                    <td>What is event bubbling?</td>
+                    <td>JavaScript</td>
+                    <td>Medium</td>
+                    <td><button>View</button></td>
+                </tr>
+                <tr>
+                    <td>Q004</td>
+                    <td>What are promises in JavaScript?</td>
+                    <td>JavaScript</td>
+                    <td>Medium</td>
+                    <td><button>View</button></td>
+                </tr>
+                <tr>
+                    <td>Q005</td>
+                    <td>Explain async/await in JavaScript.</td>
+                    <td>JavaScript</td>
+                    <td>Hard</td>
+                    <td><button>View</button></td>
+                </tr>
+                <tr>
+                    <td>Q006</td>
+                    <td>What is hoisting in JavaScript?</td>
+                    <td>JavaScript</td>
+                    <td>Medium</td>
+                    <td><button>View</button></td>
+                </tr>
+                <tr>
+                    <td>Q007</td>
+                    <td>Difference between == and === in JS?</td>
+                    <td>JavaScript</td>
+                    <td>Easy</td>
+                    <td><button>View</button></td>
+                </tr>
+                <tr>
+                    <td>Q008</td>
+                    <td>What is the this keyword?</td>
+                    <td>JavaScript</td>
+                    <td>Medium</td>
+                    <td><button>View</button></td>
+                </tr>
+
+                <!-- HTML Questions -->
+                <tr>
+                    <td>Q009</td>
+                    <td>What are semantic HTML tags?</td>
+                    <td>HTML</td>
+                    <td>Easy</td>
+                    <td><button>View</button></td>
+                </tr>
+                <tr>
+                    <td>Q010</td>
+                    <td>Difference between div and span?</td>
+                    <td>HTML</td>
+                    <td>Easy</td>
+                    <td><button>View</button></td>
+                </tr>
+                <tr>
+                    <td>Q011</td>
+                    <td>What is the purpose of the alt attribute?</td>
+                    <td>HTML</td>
+                    <td>Easy</td>
+                    <td><button>View</button></td>
+                </tr>
+                <tr>
+                    <td>Q012</td>
+                    <td>What is the difference between inline and block elements?</td>
+                    <td>HTML</td>
+                    <td>Medium</td>
+                    <td><button>View</button></td>
+                </tr>
+                <tr>
+                    <td>Q013</td>
+                    <td>What are data attributes in HTML?</td>
+                    <td>HTML</td>
+                    <td>Medium</td>
+                    <td><button>View</button></td>
+                </tr>
+                <tr>
+                    <td>Q014</td>
+                    <td>Difference between iframe and object tags?</td>
+                    <td>HTML</td>
+                    <td>Hard</td>
+                    <td><button>View</button></td>
+                </tr>
+                <tr>
+                    <td>Q015</td>
+                    <td>What is HTML5 local storage?</td>
+                    <td>HTML</td>
+                    <td>Medium</td>
+                    <td><button>View</button></td>
+                </tr>
+
+                <!-- CSS Questions -->
+                <tr>
+                    <td>Q016</td>
+                    <td>Difference between relative, absolute, and fixed positioning?</td>
+                    <td>CSS</td>
+                    <td>Medium</td>
+                    <td><button>View</button></td>
+                </tr>
+                <tr>
+                    <td>Q017</td>
+                    <td>Explain flexbox in CSS.</td>
+                    <td>CSS</td>
+                    <td>Medium</td>
+                    <td><button>View</button></td>
+                </tr>
+                <tr>
+                    <td>Q018</td>
+                    <td>What are CSS variables?</td>
+                    <td>CSS</td>
+                    <td>Medium</td>
+                    <td><button>View</button></td>
+                </tr>
+                <tr>
+                    <td>Q019</td>
+                    <td>Difference between inline, inline-block, and block?</td>
+                    <td>CSS</td>
+                    <td>Medium</td>
+                    <td><button>View</button></td>
+                </tr>
+                <tr>
+                    <td>Q020</td>
+                    <td>What is z-index in CSS?</td>
+                    <td>CSS</td>
+                    <td>Medium</td>
+                    <td><button>View</button></td>
+                </tr>
+                <tr>
+                    <td>Q021</td>
+                    <td>Difference between relative and absolute units in CSS?</td>
+                    <td>CSS</td>
+                    <td>Medium</td>
+                    <td><button>View</button></td>
+                </tr>
+
+                <!-- React Questions -->
+                <tr>
+                    <td>Q022</td>
+                    <td>What is the virtual DOM?</td>
+                    <td>React</td>
+                    <td>Medium</td>
+                    <td><button>View</button></td>
+                </tr>
+                <tr>
+                    <td>Q023</td>
+                    <td>Explain React hooks.</td>
+                    <td>React</td>
+                    <td>Medium</td>
+                    <td><button>View</button></td>
+                </tr>
+                <tr>
+                    <td>Q024</td>
+                    <td>Difference between state and props?</td>
+                    <td>React</td>
+                    <td>Easy</td>
+                    <td><button>View</button></td>
+                </tr>
+                <tr>
+                    <td>Q025</td>
+                    <td>What is useEffect used for?</td>
+                    <td>React</td>
+                    <td>Medium</td>
+                    <td><button>View</button></td>
+                </tr>
+                <tr>
+                    <td>Q026</td>
+                    <td>What is a higher-order component (HOC)?</td>
+                    <td>React</td>
+                    <td>Hard</td>
+                    <td><button>View</button></td>
+                </tr>
+                <tr>
+                    <td>Q027</td>
+                    <td>Explain React context API.</td>
+                    <td>React</td>
+                    <td>Medium</td>
+                    <td><button>View</button></td>
+                </tr>
+                <tr>
+                    <td>Q028</td>
+                    <td>Difference between controlled and uncontrolled components?</td>
+                    <td>React</td>
+                    <td>Medium</td>
+                    <td><button>View</button></td>
+                </tr>
+                <tr>
+                    <td>Q029</td>
+                    <td>What is JSX?</td>
+                    <td>React</td>
+                    <td>Easy</td>
+                    <td><button>View</button></td>
+                </tr>
+                <tr>
+                    <td>Q030</td>
+                    <td>What are React fragments?</td>
+                    <td>React</td>
+                    <td>Medium</td>
+                    <td><button>View</button></td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // Sidebar Go Back button
+            const sidebarGoBack = document.querySelector('.sidebar .go-back');
+            if (sidebarGoBack) {
+                sidebarGoBack.addEventListener('click', () => {
+                    window.location.href = '../Home.html'; // one folder up
+                });
+            }
+
+            // Top Go Back button
+            const topGoBack = document.querySelector('.go-back-btn');
+            if (topGoBack) {
+                topGoBack.addEventListener('click', () => {
+                    window.location.href = '../Home.html'; // one folder up
+                });
+            }
+        });
+    </script>
+        
+        
+
+</body>
+
+</html>
